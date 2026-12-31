@@ -38,7 +38,8 @@ EduGenius is a full-stack, Dockerized AI-powered personalized learning platform 
 PYTHONPATH=backend:. pytest tests/backend -v
 ```
 
-### Frontend
+### Frontend 
+
 ```bash
 cd frontend
 npm ci
