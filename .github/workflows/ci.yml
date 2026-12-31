@@ -8,7 +8,7 @@ on:
 
 jobs:
   backend-test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, edugenius-windows]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +22,7 @@ jobs:
         run: pytest tests/backend -v
 
   frontend-test-and-build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, edugenius-windows]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,7 +40,7 @@ jobs:
 
   docker-build-and-publish:
     needs: [backend-test, frontend-test-and-build]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, edugenius-windows]
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
